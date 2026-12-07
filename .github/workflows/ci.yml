@@ -1,0 +1,19 @@
+name: Bash Script CI
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ludeeus/action-shellcheck@master
+      - run: |
+          chmod +x app_calculator.sh
+          output=$(./app_calculator.sh 5 10)
+          if [ "$output" != "Сумма: 15" ]; then
+            echo "Тест провален"
+            exit 1
+          fi
