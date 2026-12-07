@@ -28,12 +28,9 @@ jobs:
   ansible-lint:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
       - name: Run Ansible Lint
-        uses: ansible/ansible-lint-action@v6
-        with:
-          path: "ansible_iac/setup_env.yml"
+        uses: ansible/ansible-lint@main
   compose-validate:
     runs-on: ubuntu-latest
     steps:
